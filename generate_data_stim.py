@@ -1,21 +1,3 @@
-"""
-Step 2 of the project: generate training/test data for the CNN.
-
-For each noise level p:
-  1. build the surface-code circuit (the fake quantum computer)
-  2. run it many times -> alarm bits + label (was the stored bit flipped?)
-  3. place every alarm bit at its grid position -> small images over time
-Everything is saved to one .npz file per grid size.
-
-Run:  python 02_generate_data.py                    distance 3, 25,000 training samples per noise level -> data/data_d3.npz
-      python 02_generate_data.py 5                  distance 5 -> data/data_d5.npz
-      python 02_generate_data.py 3 125000 v2        distance 3, 125,000 per noise level -> data/data_d3_v2.npz
-
-Arguments: [distance] [training samples per noise level] [dataset version name]
-The TEST set is always the same (10,000 per noise level, same seeds), whatever the training size,
-so results from different dataset versions can be compared directly.
-"""
-
 import os
 import sys
 
