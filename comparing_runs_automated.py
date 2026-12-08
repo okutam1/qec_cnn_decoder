@@ -1,17 +1,3 @@
-"""
-Step 5 of the project: one table that compares all trained CNNs of one distance with PyMatching.
-
-For every results/results_<tag>.csv of the chosen distance it shows the settings, the error
-compared with PyMatching, the training time, and the decoding speed of weights/cnn_<tag>.pt.
-Speeds are measured again here, on this machine, so all rows are comparable:
-  - one sample:  the CNN decodes a single sample on the CPU (1 thread), as a real-time decoder would
-  - batched:     time per sample when 16,384 samples are decoded at once (GPU if available)
-PyMatching is timed the same two ways on the same test samples.
-
-Run:  python 05_compare_runs.py 5          (distance 5)
-Writes results/compare_d{D}.csv
-"""
-
 import csv
 import glob
 import os
