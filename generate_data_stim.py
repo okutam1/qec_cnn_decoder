@@ -5,10 +5,10 @@ import numpy as np
 import stim
 
 DISTANCE = int(sys.argv[1]) if len(sys.argv) > 1 else 3
-VERSION = sys.argv[3] if len(sys.argv) > 3 else ""      # e.g. "v2" -> data_d3_v2.npz
+VERSION = sys.argv[3] if len(sys.argv) > 3 else ""      
 NOISE_LEVELS = [0.001, 0.002, 0.004, 0.006, 0.008, 0.010, 0.012, 0.015]
-TRAIN_SHOTS = int(sys.argv[2]) if len(sys.argv) > 2 else 25_000   # per noise level
-TEST_SHOTS = 10_000    # per noise level, never used for training - keep fixed for fair comparison
+TRAIN_SHOTS = int(sys.argv[2]) if len(sys.argv) > 2 else 25_000   
+TEST_SHOTS = 10_000  
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
 
