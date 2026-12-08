@@ -1,32 +1,27 @@
 """
-Step 8 of the project: train a CNN for ONE patch of Google's chip and test it on REAL data.
+Train a CNN for one patch of Google's chip and test it on real data.
 
-Step 7 showed that our CNNs, trained on our own circuit, lose clearly to PyMatching on Google's data.
-Here every CNN is trained for exactly the circuit it is tested on (like PyMatching, which gets the noise
-model of each patch):
-  1. simulate training data from Google's own noisy circuit file of this patch (SI1000 noise model),
-     with the noise turned up to several strengths around the real chip's level (the real chip is about
-     3-3.5x noisier than Google's file)
-  2. train the CNN on it (same CNNDecoder as before; input = rounds + 1 time frames x 4 x 4 for distance 3)
-  3. split the 50,000 REAL shots in half (fixed seed): fine-tune the CNN on the first half (optional),
+Our CNNs, trained on our own circuit, lose clearly to PyMatching on Google's data.
+Here every CNN is trained for exactly the circuit it is tested on:
+  1. simulate training data from Google's own noisy circuit file of this patch,
+     with the noise turned up to several strengths around the real chip's level
+  2. train the CNN on it 
+  3. split the 50,000 REAL shots in half: fine-tune the CNN on the first half,
      and test every decoder on the second half, which the CNN never sees
   4. compare on that same real test half: CNN (simulation only), CNN (fine-tuned on real data),
      PyMatching (SI1000 noise model), Google's own decoders, and for 1 round also a lookup table built
      from the real training half (with only 8 alarm bits there are just 256 possible patterns)
 
-Run:  PATCH=d3_at_q6_7 ROUNDS=13 python 08_google_train.py
-Settings (environment variables):
-      PATCH        patch folder name, e.g. d3_at_q6_7           (required)
-      BASIS        Z or X                                       (default Z)
-      ROUNDS       1, 10 or 13 (experiments must be in data/google)   (default 13)
-      FILTERS, CONV_LAYERS, BATCH_SIZE, LR, EPOCHS              (defaults 64, 5, 1024, 0.003, 20)
-      SIM_SHOTS    simulated training samples per noise strength     (default 625000)
-      SCALES       noise strengths, times Google's SI1000 file       (default 2,2.5,3,3.5,4,4.5)
-      FT_EPOCHS    fine-tuning epochs on the real training half      (default 30; 0 = no fine-tuning)
-      FT_LR        fine-tuning learning rate                          (default 1e-4)
-      SEED         random seed                                        (default 0)
-      AMP          1 = 16-bit (bfloat16) math on the GPU: about 2x faster, same accuracy  (default 0)
-Output: results/google/<tag>.csv, weights/google/<tag>.pt (+ _ft.pt), log on stdout
+Settings:
+      PATCH        patch folder name, e.g. d3_at_q6_7           
+      BASIS        Z or X                                       
+      ROUNDS       1, 10 or 13
+      FILTERS, CONV_LAYERS, BATCH_SIZE, LR, EPOCHS              
+      SIM_SHOTS    simulated training samples per noise strength     
+      SCALES       noise strengths, times Google's SI1000 file       
+      FT_EPOCHS    fine-tuning epochs on the real training half      
+      FT_LR        fine-tuning learning rate                         
+      SEED         random seed                                        
 """
 
 import csv
@@ -83,7 +78,7 @@ def scaled_circuit(text, s):
                                lambda m: f"{m.group(1)}({float(m.group(2)) * s:.6g})", text))
 
 
-# ---------- detector -> (frame, row, col) on a grid like ours ----------
+
 meta = json.load(open(os.path.join(EXP, "metadata.json")))
 ideal = stim.Circuit.from_file(os.path.join(EXP, "circuit_ideal.stim"))
 noisy_text = open(os.path.join(EXP, "circuit_noisy_si1000.stim")).read()
@@ -95,7 +90,7 @@ cells = []
 for k, c in sorted(ideal.get_detector_coordinates().items()):
     triples = [c[i:i + 3] for i in range(0, len(c), 3)]
     x, y = next((t[0], t[1]) for t in triples if (t[0], t[1]) in meas)   # the check qubit of this detector
-    frame = int(max(t[2] for t in triples))                               # final detectors -> last frame
+    frame = int(max(t[2] for t in triples))                            
     cells.append((frame, int(x - y - vmin + 1) // 2, int(x + y - umin + 1) // 2))
 assert len(set(cells)) == len(cells), "two detectors on the same spot"
 FRAMES, SIDE = ROUNDS + 1, d + 1
@@ -108,7 +103,7 @@ def to_images(alarms):
     return images
 
 
-# ---------- 1. simulated training data from Google's circuit ----------
+
 t0 = time.time()
 X_sim, y_sim = [], []
 for i, s in enumerate(SCALES):
@@ -120,7 +115,7 @@ X_sim, y_sim = torch.from_numpy(np.concatenate(X_sim)), torch.from_numpy(np.conc
 print(f"{TAG}\nsimulated {len(X_sim):,} samples at noise x{SCALES} in {time.time() - t0:.0f}s, "
       f"input {FRAMES} frames x {SIDE}x{SIDE}, flipped {y_sim.mean():.3f}, device {DEVICE}", flush=True)
 
-# ---------- real data, split in half ----------
+
 real_alarms = read_b8(os.path.join(EXP, "detection_events.b8"), num_detectors=ideal.num_detectors)
 real_y = read_b8(os.path.join(EXP, "obs_flips_actual.b8"), num_observables=1)[:, 0].astype(np.uint8)
 order = np.random.default_rng(12345).permutation(len(real_y))      # same split for every run of this experiment
@@ -165,7 +160,7 @@ def train(model, X, y, epochs, lr, batch, X_val, y_val, schedule=True):
     return best[0], best[1]
 
 
-# ---------- 2. train on simulation ----------
+
 perm = torch.randperm(len(X_sim))
 n_val = len(X_sim) // 10
 model = CNNDecoder(FRAMES, SIDE, filters=FILTERS, conv_layers=CONV_LAYERS).to(DEVICE)
@@ -179,7 +174,7 @@ os.makedirs(os.path.join(ROOT, "weights", "google"), exist_ok=True)
 torch.save(model.state_dict(), os.path.join(ROOT, "weights", "google", f"{TAG}.pt"))
 cnn_sim = predict(model, X_real[te])
 
-# ---------- 3. fine-tune on the real training half (90 % train / 10 % validation) ----------
+
 cnn_ft, ft_best_epoch = None, 0
 if FT_EPOCHS > 0:
     n_ft_val = len(tr) // 10
@@ -191,7 +186,6 @@ if FT_EPOCHS > 0:
     torch.save(model.state_dict(), os.path.join(ROOT, "weights", "google", f"{TAG}_ft.pt"))
     cnn_ft = predict(model, X_real[te])
 
-# ---------- 4. all decoders on the same real test half ----------
 y_te = real_y[te]
 res = {"CNN (simulation only)": float(np.mean(cnn_sim != y_te))}
 if cnn_ft is not None:
@@ -202,7 +196,7 @@ for pw in sorted(os.listdir(os.path.join(EXP, "decoding_results"))):
     pred = read_b8(os.path.join(EXP, "decoding_results", pw, "obs_flips_predicted.b8"), num_observables=1)[:, 0]
     res["Google " + pw] = float(np.mean(pred[te] != y_te))
 if ideal.num_detectors <= 20:
-    # lookup table from the real training half: most common label per alarm pattern (PyMatching if unseen)
+    # lookup table from the real training half: most common label per alarm pattern 
     keys_tr = np.packbits(real_alarms[tr], axis=1, bitorder="little")
     keys_te = np.packbits(real_alarms[te], axis=1, bitorder="little")
     keys_tr = [k.tobytes() for k in keys_tr]
