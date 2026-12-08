@@ -1,0 +1,4 @@
+d3_at_q8_9_Z_r13_L7_F128_B1024_E20_LR0.003_N3750000
+simulated 3,750,000 samples at noise x[2.0, 2.5, 3.0, 3.5, 4.0, 4.5] in 25s, input 14 frames x 4x4, flipped 0.334, device cuda
+training on simulation: 7 conv layers x 128 filters, 1,164,161 weights
+  epoch  1  loss 0.2316  validation accuracy 0.8898  (228.2s)

@@ -1,0 +1,8 @@
+patch,basis,rounds,filters,conv_layers,batch_size,lr,epochs,sim_samples,scales,seed,sim_val_acc,sim_best_epoch,ft_epochs,ft_lr,ft_best_epoch,train_minutes,test_shots,decoder,error
+d3_at_q6_11,Z,13,128,7,1024,0.003,8,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.90403,5,30,0.0001,19,13.3,25000,CNN (simulation only),0.09768
+d3_at_q6_11,Z,13,128,7,1024,0.003,8,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.90403,5,30,0.0001,19,13.3,25000,CNN (fine-tuned on real),0.09648
+d3_at_q6_11,Z,13,128,7,1024,0.003,8,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.90403,5,30,0.0001,19,13.3,25000,PyMatching (SI1000),0.1168
+d3_at_q6_11,Z,13,128,7,1024,0.003,8,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.90403,5,30,0.0001,19,13.3,25000,Google correlated_matching_decoder_with_rl_optimized_prior,0.08596
+d3_at_q6_11,Z,13,128,7,1024,0.003,8,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.90403,5,30,0.0001,19,13.3,25000,Google correlated_matching_decoder_with_si1000_prior,0.09644
+d3_at_q6_11,Z,13,128,7,1024,0.003,8,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.90403,5,30,0.0001,19,13.3,25000,Google harmony_decoder_with_rl_optimized_prior,0.08564
+d3_at_q6_11,Z,13,128,7,1024,0.003,8,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.90403,5,30,0.0001,19,13.3,25000,Google harmony_decoder_with_si1000_prior,0.08936

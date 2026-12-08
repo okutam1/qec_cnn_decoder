@@ -1,0 +1,40 @@
+Dataset data/data_d5_v3.npz | device cuda
+Distance 5: input 6 frames x 6x6, 4500000 training / 500000 validation / 80000 test samples
+
+Model: 5 conv layers x 64 filters, 446401 weights | batch size 64, 20 epochs
+
+epoch  1  loss 0.2176  validation accuracy 0.9292  (261.8s)
+epoch  2  loss 0.1506  validation accuracy 0.9338  (269.4s)
+epoch  3  loss 0.1456  validation accuracy 0.9356  (218.4s)
+epoch  4  loss 0.1433  validation accuracy 0.9349  (215.0s)
+epoch  5  loss 0.1437  validation accuracy 0.9364  (215.1s)
+epoch  6  loss 0.1409  validation accuracy 0.9364  (165.2s)
+epoch  7  loss 0.1392  validation accuracy 0.9375  (160.1s)
+epoch  8  loss 0.1415  validation accuracy 0.9375  (162.5s)
+epoch  9  loss 0.1371  validation accuracy 0.9389  (160.2s)
+epoch 10  loss 0.1346  validation accuracy 0.9375  (159.3s)
+epoch 11  loss 0.1323  validation accuracy 0.9398  (159.2s)
+epoch 12  loss 0.1320  validation accuracy 0.9401  (162.6s)
+epoch 13  loss 0.1283  validation accuracy 0.9401  (159.7s)
+epoch 14  loss 0.1263  validation accuracy 0.9409  (149.9s)
+epoch 15  loss 0.1243  validation accuracy 0.9410  (184.1s)
+epoch 16  loss 0.1231  validation accuracy 0.9409  (154.0s)
+epoch 17  loss 0.1206  validation accuracy 0.9411  (153.4s)
+epoch 18  loss 0.1191  validation accuracy 0.9412  (141.9s)
+epoch 19  loss 0.1180  validation accuracy 0.9410  (150.5s)
+epoch 20  loss 0.1175  validation accuracy 0.9411  (146.9s)
+Keeping the weights of epoch 18 (best validation accuracy 0.9412)
+
+ noise p | CNN error rate | PyMatching error rate | winner
+--------------------------------------------------------------
+   0.001 |        0.00000 |               0.00000 | tie
+   0.002 |        0.00100 |               0.00090 | PyMatching
+   0.004 |        0.00670 |               0.00650 | PyMatching
+   0.006 |        0.02190 |               0.02280 | CNN
+   0.008 |        0.04350 |               0.04810 | CNN
+   0.010 |        0.07670 |               0.07940 | CNN
+   0.012 |        0.12290 |               0.12310 | CNN
+   0.015 |        0.20080 |               0.20120 | CNN
+
+Speed per sample: CNN 1.92 us (batched, cuda), PyMatching 3.70 us (CPU)
+Saved weights/cnn_d5_L5_F64_B64_E20_v3_cosine_best.pt, results/results_d5_L5_F64_B64_E20_v3_cosine_best.csv, results/results_d5_L5_F64_B64_E20_v3_cosine_best.png

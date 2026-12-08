@@ -1,0 +1,79 @@
+Dataset data/data_d5_v2.npz | device cuda
+Distance 5: input 6 frames x 6x6, 900000 training / 100000 validation / 80000 test samples
+
+Model: 3 conv layers x 32 filters, 167969 weights | batch size 1024, 60 epochs
+
+epoch  1  loss 0.4103  validation accuracy 0.8488  (6.9s)
+epoch  2  loss 0.2709  validation accuracy 0.8745  (6.6s)
+epoch  3  loss 0.2341  validation accuracy 0.8880  (6.6s)
+epoch  4  loss 0.2165  validation accuracy 0.8930  (6.7s)
+epoch  5  loss 0.2064  validation accuracy 0.8972  (6.6s)
+epoch  6  loss 0.1994  validation accuracy 0.8992  (6.6s)
+epoch  7  loss 0.1931  validation accuracy 0.9030  (6.7s)
+epoch  8  loss 0.1876  validation accuracy 0.9048  (6.7s)
+epoch  9  loss 0.1819  validation accuracy 0.9079  (6.7s)
+epoch 10  loss 0.1771  validation accuracy 0.9097  (6.7s)
+epoch 11  loss 0.1728  validation accuracy 0.9101  (6.7s)
+epoch 12  loss 0.1692  validation accuracy 0.9105  (6.7s)
+epoch 13  loss 0.1659  validation accuracy 0.9092  (6.7s)
+epoch 14  loss 0.1629  validation accuracy 0.9107  (6.7s)
+epoch 15  loss 0.1597  validation accuracy 0.9127  (6.7s)
+epoch 16  loss 0.1564  validation accuracy 0.9123  (6.7s)
+epoch 17  loss 0.1536  validation accuracy 0.9108  (6.7s)
+epoch 18  loss 0.1504  validation accuracy 0.9101  (6.7s)
+epoch 19  loss 0.1471  validation accuracy 0.9104  (6.7s)
+epoch 20  loss 0.1439  validation accuracy 0.9110  (6.7s)
+epoch 21  loss 0.1410  validation accuracy 0.9115  (6.7s)
+epoch 22  loss 0.1377  validation accuracy 0.9102  (6.7s)
+epoch 23  loss 0.1350  validation accuracy 0.9089  (6.7s)
+epoch 24  loss 0.1318  validation accuracy 0.9089  (6.7s)
+epoch 25  loss 0.1290  validation accuracy 0.9080  (6.7s)
+epoch 26  loss 0.1264  validation accuracy 0.9090  (6.7s)
+epoch 27  loss 0.1236  validation accuracy 0.9084  (6.7s)
+epoch 28  loss 0.1205  validation accuracy 0.9064  (6.7s)
+epoch 29  loss 0.1178  validation accuracy 0.9079  (6.7s)
+epoch 30  loss 0.1150  validation accuracy 0.9057  (6.7s)
+epoch 31  loss 0.1124  validation accuracy 0.9070  (6.7s)
+epoch 32  loss 0.1098  validation accuracy 0.9057  (6.7s)
+epoch 33  loss 0.1070  validation accuracy 0.9053  (6.7s)
+epoch 34  loss 0.1047  validation accuracy 0.9051  (6.7s)
+epoch 35  loss 0.1021  validation accuracy 0.9043  (6.7s)
+epoch 36  loss 0.0997  validation accuracy 0.9049  (6.7s)
+epoch 37  loss 0.0971  validation accuracy 0.9035  (6.7s)
+epoch 38  loss 0.0949  validation accuracy 0.9029  (6.7s)
+epoch 39  loss 0.0923  validation accuracy 0.9034  (6.7s)
+epoch 40  loss 0.0902  validation accuracy 0.9036  (6.7s)
+epoch 41  loss 0.0884  validation accuracy 0.9033  (6.7s)
+epoch 42  loss 0.0860  validation accuracy 0.9023  (6.7s)
+epoch 43  loss 0.0842  validation accuracy 0.9029  (6.7s)
+epoch 44  loss 0.0824  validation accuracy 0.9026  (6.7s)
+epoch 45  loss 0.0807  validation accuracy 0.9019  (6.7s)
+epoch 46  loss 0.0790  validation accuracy 0.9025  (6.7s)
+epoch 47  loss 0.0775  validation accuracy 0.9020  (6.7s)
+epoch 48  loss 0.0763  validation accuracy 0.9013  (6.7s)
+epoch 49  loss 0.0749  validation accuracy 0.9012  (6.7s)
+epoch 50  loss 0.0738  validation accuracy 0.9013  (6.7s)
+epoch 51  loss 0.0728  validation accuracy 0.9012  (6.7s)
+epoch 52  loss 0.0719  validation accuracy 0.9010  (6.7s)
+epoch 53  loss 0.0711  validation accuracy 0.9006  (6.7s)
+epoch 54  loss 0.0705  validation accuracy 0.9007  (6.6s)
+epoch 55  loss 0.0699  validation accuracy 0.9003  (6.7s)
+epoch 56  loss 0.0694  validation accuracy 0.9006  (6.7s)
+epoch 57  loss 0.0691  validation accuracy 0.9005  (6.7s)
+epoch 58  loss 0.0688  validation accuracy 0.9004  (6.7s)
+epoch 59  loss 0.0686  validation accuracy 0.9004  (6.7s)
+epoch 60  loss 0.0685  validation accuracy 0.9004  (6.7s)
+
+ noise p | CNN error rate | PyMatching error rate | winner
+--------------------------------------------------------------
+   0.001 |        0.00050 |               0.00000 | PyMatching
+   0.002 |        0.00270 |               0.00090 | PyMatching
+   0.004 |        0.01530 |               0.00650 | PyMatching
+   0.006 |        0.04560 |               0.02280 | PyMatching
+   0.008 |        0.09460 |               0.04810 | PyMatching
+   0.010 |        0.14690 |               0.07940 | PyMatching
+   0.012 |        0.20090 |               0.12310 | PyMatching
+   0.015 |        0.27960 |               0.20120 | PyMatching
+
+Speed per sample: CNN 1.59 us (batched, cuda), PyMatching 3.76 us (CPU)
+Saved weights/cnn_d5_L3_F32_B1024_E60_v2_LR0.003_cosine.pt, results/results_d5_L3_F32_B1024_E60_v2_LR0.003_cosine.csv, results/results_d5_L3_F32_B1024_E60_v2_LR0.003_cosine.png

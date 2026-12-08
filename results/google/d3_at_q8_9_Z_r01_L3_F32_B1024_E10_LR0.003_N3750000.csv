@@ -1,0 +1,9 @@
+patch,basis,rounds,filters,conv_layers,batch_size,lr,epochs,sim_samples,scales,seed,sim_val_acc,sim_best_epoch,ft_epochs,ft_lr,ft_best_epoch,train_minutes,test_shots,decoder,error
+d3_at_q8_9,Z,1,32,3,1024,0.003,10,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.9977,10,30,0.0001,1,4.6,25000,CNN (simulation only),0.00596
+d3_at_q8_9,Z,1,32,3,1024,0.003,10,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.9977,10,30,0.0001,1,4.6,25000,CNN (fine-tuned on real),0.00596
+d3_at_q8_9,Z,1,32,3,1024,0.003,10,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.9977,10,30,0.0001,1,4.6,25000,PyMatching (SI1000),0.00612
+d3_at_q8_9,Z,1,32,3,1024,0.003,10,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.9977,10,30,0.0001,1,4.6,25000,Google correlated_matching_decoder_with_rl_optimized_prior,0.0062
+d3_at_q8_9,Z,1,32,3,1024,0.003,10,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.9977,10,30,0.0001,1,4.6,25000,Google correlated_matching_decoder_with_si1000_prior,0.00612
+d3_at_q8_9,Z,1,32,3,1024,0.003,10,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.9977,10,30,0.0001,1,4.6,25000,Google harmony_decoder_with_rl_optimized_prior,0.0062
+d3_at_q8_9,Z,1,32,3,1024,0.003,10,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.9977,10,30,0.0001,1,4.6,25000,Google harmony_decoder_with_si1000_prior,0.00612
+d3_at_q8_9,Z,1,32,3,1024,0.003,10,3750000,2.0/2.5/3.0/3.5/4.0/4.5,0,0.9977,10,30,0.0001,1,4.6,25000,Lookup table (real training half),0.00596

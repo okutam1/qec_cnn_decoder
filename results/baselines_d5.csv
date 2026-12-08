@@ -1,0 +1,49 @@
+distance,model,p,error,train_seconds,one_sample_us,train_samples
+5,Most frequent class,0.001,0.0542,0.0,0.4,1000000
+5,Most frequent class,0.002,0.1081,0.0,0.4,1000000
+5,Most frequent class,0.004,0.1961,0.0,0.4,1000000
+5,Most frequent class,0.006,0.2593,0.0,0.4,1000000
+5,Most frequent class,0.008,0.3224,0.0,0.4,1000000
+5,Most frequent class,0.01,0.3601,0.0,0.4,1000000
+5,Most frequent class,0.012,0.3809,0.0,0.4,1000000
+5,Most frequent class,0.015,0.4279,0.0,0.4,1000000
+5,Logistic regression,0.001,0.0542,1.3,38.6,1000000
+5,Logistic regression,0.002,0.1078,1.3,38.6,1000000
+5,Logistic regression,0.004,0.1944,1.3,38.6,1000000
+5,Logistic regression,0.006,0.259,1.3,38.6,1000000
+5,Logistic regression,0.008,0.3274,1.3,38.6,1000000
+5,Logistic regression,0.01,0.3583,1.3,38.6,1000000
+5,Logistic regression,0.012,0.3899,1.3,38.6,1000000
+5,Logistic regression,0.015,0.4345,1.3,38.6,1000000
+5,"Random forest (100 trees, depth 12)",0.001,0.0542,19.4,1688.8,1000000
+5,"Random forest (100 trees, depth 12)",0.002,0.108,19.4,1688.8,1000000
+5,"Random forest (100 trees, depth 12)",0.004,0.1961,19.4,1688.8,1000000
+5,"Random forest (100 trees, depth 12)",0.006,0.2594,19.4,1688.8,1000000
+5,"Random forest (100 trees, depth 12)",0.008,0.3224,19.4,1688.8,1000000
+5,"Random forest (100 trees, depth 12)",0.01,0.36,19.4,1688.8,1000000
+5,"Random forest (100 trees, depth 12)",0.012,0.3801,19.4,1688.8,1000000
+5,"Random forest (100 trees, depth 12)",0.015,0.4287,19.4,1688.8,1000000
+5,"Random forest (100 trees, full depth)",0.001,0.0071,39.5,1739.1,1000000
+5,"Random forest (100 trees, full depth)",0.002,0.0285,39.5,1739.1,1000000
+5,"Random forest (100 trees, full depth)",0.004,0.0965,39.5,1739.1,1000000
+5,"Random forest (100 trees, full depth)",0.006,0.17,39.5,1739.1,1000000
+5,"Random forest (100 trees, full depth)",0.008,0.2495,39.5,1739.1,1000000
+5,"Random forest (100 trees, full depth)",0.01,0.3056,39.5,1739.1,1000000
+5,"Random forest (100 trees, full depth)",0.012,0.3446,39.5,1739.1,1000000
+5,"Random forest (100 trees, full depth)",0.015,0.4038,39.5,1739.1,1000000
+5,PyMatching,0.001,0.0,,,
+5,CNN run 22 (128x7),0.001,0.0,,,
+5,PyMatching,0.002,0.0009,,,
+5,CNN run 22 (128x7),0.002,0.0012,,,
+5,PyMatching,0.004,0.0065,,,
+5,CNN run 22 (128x7),0.004,0.0062,,,
+5,PyMatching,0.006,0.0228,,,
+5,CNN run 22 (128x7),0.006,0.02,,,
+5,PyMatching,0.008,0.0481,,,
+5,CNN run 22 (128x7),0.008,0.0452,,,
+5,PyMatching,0.01,0.0794,,,
+5,CNN run 22 (128x7),0.01,0.0757,,,
+5,PyMatching,0.012,0.1231,,,
+5,CNN run 22 (128x7),0.012,0.1211,,,
+5,PyMatching,0.015,0.2012,,,
+5,CNN run 22 (128x7),0.015,0.1926,,,

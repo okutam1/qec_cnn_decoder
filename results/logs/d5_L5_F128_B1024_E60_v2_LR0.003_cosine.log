@@ -1,0 +1,20 @@
+Dataset data/data_d5_v2.npz | device cuda
+Distance 5: input 6 frames x 6x6, 900000 training / 100000 validation / 80000 test samples
+
+Model: 5 conv layers x 128 filters, 1187457 weights | batch size 1024, 60 epochs
+
+epoch  1  loss 0.3467  validation accuracy 0.8817  (44.0s)
+epoch  2  loss 0.2060  validation accuracy 0.9136  (43.6s)
+epoch  3  loss 0.1688  validation accuracy 0.9244  (43.8s)
+epoch  4  loss 0.1545  validation accuracy 0.9270  (43.7s)
+epoch  5  loss 0.1461  validation accuracy 0.9293  (43.7s)
+epoch  6  loss 0.1399  validation accuracy 0.9281  (43.7s)
+epoch  7  loss 0.1339  validation accuracy 0.9290  (43.6s)
+epoch  8  loss 0.1285  validation accuracy 0.9267  (43.6s)
+epoch  9  loss 0.1226  validation accuracy 0.9284  (43.3s)
+epoch 10  loss 0.1164  validation accuracy 0.9277  (37.8s)
+epoch 11  loss 0.1104  validation accuracy 0.9266  (36.4s)
+epoch 12  loss 0.1042  validation accuracy 0.9261  (36.4s)
+epoch 13  loss 0.0971  validation accuracy 0.9246  (36.5s)
+epoch 14  loss 0.0912  validation accuracy 0.9248  (35.6s)
+epoch 15  loss 0.0846  validation accuracy 0.9243  (29.4s)
