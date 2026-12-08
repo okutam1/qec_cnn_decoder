@@ -1,22 +1,17 @@
 """
-Step 7 of the project: apply our trained CNNs (trained only on our own stim simulations) to REAL data
-from Google's quantum chip (Willow, 105 qubits; Zenodo record 13273331, "Quantum error correction below
-the surface code threshold").
+Apply our trained CNNs (trained only on our own stim simulations) to REAL data
+from Google's quantum chip 
 
-Our CNNs expect d rounds of checks (distance 3 -> 4 time frames, distance 5 -> 6). Google's experiments
+Our CNNs expect d rounds of checks. Google's experiments
 have 1, 10, 13, ... rounds, so only the 1-round experiments (r01) fit: a 1-round experiment looks like one
 of our experiments in which nothing happened in the middle rounds. Its alarms go into the first and the
 last time frame; the middle frames stay 0.
 
 Google's grid is turned 45 degrees and can be mirrored compared with ours. We try all 8 rotations/mirrors,
 keep those that put Google's first-round checks exactly on our first-round check positions, and pick the
-final one with SIMULATED data from Google's own noisy circuit file (never with the real data).
+final one with SIMULATED data from Google's own noisy circuit file.
 
-Compared on the same real shots: our CNN, PyMatching (open source, with Google's SI1000 noise model),
-and Google's own decoders (predictions stored in the dataset).
-
-Needs data/google/google_105Q_surface_code_d3_d5_d7/<patch>/<basis>/r01/ (see EXPERIMENTS.md).
-Run:  python 07_google_r01.py          -> results/google_r01.csv
+Compared on the same real shots: our CNN, PyMatching and Google's own decoders.
 """
 
 import csv
@@ -34,12 +29,12 @@ from model import CNNDecoder
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 GOOGLE_DIR = os.path.join(ROOT, "data", "google", "google_105Q_surface_code_d3_d5_d7")
-MODELS = {   # distance -> list of (name, filters, conv_layers, weight file)
+MODELS = {   
     3: [("CNN d3 run 10 (32x3)", 32, 3, "cnn_d3_L3_F32_B32_E10_v2.pt")],
     5: [("CNN d5 run 22 (128x7)", 128, 7, "cnn_d5_L7_F128_B1024_E20_v3_LR0.003_cosine_best.pt"),
         ("CNN d5 run 23 (64x5)", 64, 5, "cnn_d5_L5_F64_B64_E20_v3_cosine_best.pt")],
 }
-SIM_SCALE = 3.0      # Google's SI1000 noise turned up to roughly the real chip's alarm rate
+SIM_SCALE = 3.0     
 SIM_SHOTS = 50_000
 
 
@@ -66,7 +61,7 @@ def google_cells(circuit, meta):
         triples = [c[i:i + 3] for i in range(0, len(c), 3)]
         x, y = next((t[0], t[1]) for t in triples if (t[0], t[1]) in meas)   # the check qubit of this detector
         layer = int(max(t[2] for t in triples))
-        col = int(x + y - umin + 1) // 2      # data qubits land on odd coordinates 1..2d-1, checks on even ones
+        col = int(x + y - umin + 1) // 2      # data qubits land on odd coordinates 
         row = int(x - y - vmin + 1) // 2
         out.append((layer, row, col))
     return out
@@ -149,7 +144,7 @@ with open(out, "w", newline="") as f:
     w.writeheader()
     w.writerows(rows)
 
-# pooled over all patches and both bases (equal shots per experiment -> plain mean)
+# pooled over all patches and both bases 
 print("\nPooled logical error rate on REAL data (1 round, all patches, X and Z basis):")
 for d in (3, 5):
     sel = [r for r in rows if r["distance"] == d]
